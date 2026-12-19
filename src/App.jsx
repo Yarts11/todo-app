@@ -6,6 +6,17 @@ import TodoList from './components/TodoList';
 import { useDebounce } from './hooks/useDebounce';
 import { searchTodos } from './api/todosApi';
 import './App.css';
+const HISTORY_KEY = 'todo-search-history';
+const HISTORY_LIMIT = 5;
+
+function loadHistory() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(HISTORY_KEY));
+    return Array.isArray(parsed) ? parsed.slice(0, HISTORY_LIMIT) : [];
+  } catch {
+    return [];
+  }
+}
 
 function App() {
   const [todos, setTodos] = useState(() => {
@@ -18,10 +29,15 @@ function App() {
   const [searchResults, setSearchResults] = useState(null);
   const [isSearching, setIsSearching] = useState(false);
   const [searchError, setSearchError] = useState('');
+  const [history, setHistory] = useState(loadHistory);
 
   useEffect(() => {
     localStorage.setItem('todos', JSON.stringify(todos));
   }, [todos]);
+  useEffect(() => {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+  }, [history]);
+
 
   const trimmedQuery = searchQuery.trim();
   const debouncedQuery = useDebounce(trimmedQuery, 300);
@@ -42,6 +58,13 @@ function App() {
       .then((matched) => {
         setSearchResults(matched);
         setIsSearching(false);
+        setHistory((prev) =>
+          [
+            debouncedQuery,
+            ...prev.filter((h) => h.toLowerCase() !== debouncedQuery.toLowerCase()),
+          ].slice(0, HISTORY_LIMIT)
+        );
+
       })
       .catch((err) => {
         if (err.name === 'AbortError') return;
@@ -78,6 +101,9 @@ function App() {
         value={searchQuery}
         onChange={setSearchQuery}
         isSearching={isSearching}
+        history={history}
+        onSelectHistory={setSearchQuery}
+        onClearHistory={() => setHistory([])}
         
       />
       {isSearchActive && !isSearching && !searchError && (

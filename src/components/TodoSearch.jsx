@@ -1,6 +1,13 @@
 import { useRef } from 'react';
 
-function TodoSearch({ value, onChange, isSearching }) {
+function TodoSearch({
+  value,
+  onChange,
+  isSearching,
+  history = [],
+  onSelectHistory,
+  onClearHistory,
+}) {
   const inputRef = useRef(null);
 
   const handleClear = () => {
@@ -13,26 +20,47 @@ function TodoSearch({ value, onChange, isSearching }) {
   };
 
   return (
-    <div className="todo-search">
-      <div className="todo-search-field">
-        <input
-          ref={inputRef}
-          className="todo-search-input"
-          type="search"
-          aria-label="Поиск по задачам"
-          placeholder="Поиск задач..."
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          onKeyDown={handleKeyDown}
-        />
-        {isSearching && (
-          <span className="search-status" aria-live="polite">Поиск...</span>
+    <div>
+      <div className="todo-search">
+        <div className="todo-search-field">
+          <input
+            ref={inputRef}
+            className="todo-search-input"
+            type="search"
+            aria-label="Поиск по задачам"
+            placeholder="Поиск задач..."
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            onKeyDown={handleKeyDown}
+          />
+          {isSearching && (
+            <span className="search-status" aria-live="polite">Поиск...</span>
+          )}
+        </div>
+        {value !== '' && (
+          <button type="button" onClick={handleClear}>
+            Очистить
+          </button>
         )}
       </div>
-      {value !== '' && (
-        <button type="button" onClick={handleClear}>
-          Очистить
-        </button>
+
+      {history.length > 0 && (
+        <div className="search-history">
+          <span className="search-history-title">Недавние:</span>
+          {history.map((item) => (
+            <button
+              key={item}
+              type="button"
+              className="history-tag"
+              onClick={() => onSelectHistory(item)}
+            >
+              {item}
+            </button>
+          ))}
+          <button type="button" onClick={onClearHistory}>
+            Очистить историю
+          </button>
+        </div>
       )}
     </div>
   );
