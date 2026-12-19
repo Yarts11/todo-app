@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { MAX_TODO_LENGTH, validateTodoTitle } from '../utils/todoValidation';
 
 function TodoForm({ onAdd }) {
   const [text, setText] = useState('');
   const [touched, setTouched] = useState(false);
   const [hasSubmitted, setHasSubmitted] = useState(false);
+  const inputRef = useRef(null);
 
   const error = validateTodoTitle(text);
   const isTooLong = text.length > MAX_TODO_LENGTH;
@@ -16,8 +17,10 @@ function TodoForm({ onAdd }) {
     e.preventDefault();
     if (error) {
       setHasSubmitted(true);
+      inputRef.current?.focus();
       return;
     }
+
     onAdd(text.trim());
     setText('');
     setTouched(false);
@@ -32,6 +35,7 @@ function TodoForm({ onAdd }) {
           value={text}
           onChange={(e) => setText(e.target.value)}
           onBlur={() => setTouched(true)}
+          ref={inputRef}
           aria-label="Текст новой задачи"
           aria-invalid={showError}
           aria-describedby={describedBy}
