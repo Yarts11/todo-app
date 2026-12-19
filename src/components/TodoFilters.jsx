@@ -6,7 +6,7 @@ function TodoFilters({ filter, onFilterChange }) {
   ];
 
   return (
-    <div>
+    <div className="todo-filters">
       {filters.map((f) => (
         <button
           key={f.id}

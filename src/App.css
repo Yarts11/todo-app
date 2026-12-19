@@ -99,7 +99,14 @@ button:hover {
   transform: translateY(-1px);
 }
 
-button:active { transform: translateY(0); }
+.todo-filters button.active,
+.filters button.active,
+button.active {
+  color: #fff;
+  background: var(--accent);
+  border-color: #5144c9;
+}
+
 
 button:disabled {
   opacity: 0.45;

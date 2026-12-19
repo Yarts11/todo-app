@@ -12,10 +12,12 @@ function TodoList({
   totalCount,
   isSearchActive,
   searchError,
+  query,
   onToggle,
   onDelete,
   onEdit,
 }) {
+
   if (searchError) {
     return <p className="empty-state error-state" role="alert">{searchError}</p>;
   }
@@ -36,10 +38,12 @@ function TodoList({
         <TodoItem
           key={t.id}
           todo={t}
+          query={query}
           onToggle={onToggle}
           onDelete={onDelete}
           onEdit={onEdit}
         />
+
       ))}
     </ul>
   );

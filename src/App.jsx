@@ -78,7 +78,14 @@ function App() {
         value={searchQuery}
         onChange={setSearchQuery}
         isSearching={isSearching}
+        
       />
+      {isSearchActive && !isSearching && !searchError && (
+        <p className="search-count">
+          Найдено: {visibleBaseTodos.length} из {todos.length}
+        </p>
+      )}
+
       <TodoFilters filter={filter} onFilterChange={setFilter} />
       <TodoList
         todos={filteredTodos}
@@ -89,6 +96,7 @@ function App() {
         onToggle={toggleTodo}
         onDelete={deleteTodo}
         onEdit={editTodo}
+        query={isSearchActive ? trimmedQuery : ''}
       />
     </div>
   );

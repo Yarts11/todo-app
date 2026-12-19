@@ -1,7 +1,26 @@
 import { useState } from 'react';
 import { validateTodoTitle } from '../utils/todoValidation';
 
-function TodoItem({ todo, onToggle, onDelete, onEdit }) {
+function renderHighlighted(text, query) {
+  if (!query) return text;
+
+  const index = text.toLowerCase().indexOf(query.toLowerCase());
+  if (index === -1) return text;
+
+  const before = text.slice(0, index);
+  const match = text.slice(index, index + query.length);
+  const after = text.slice(index + query.length);
+
+  return (
+    <>
+      {before}
+      <mark>{match}</mark>
+      {after}
+    </>
+  );
+}
+
+function TodoItem({ todo, query, onToggle, onDelete, onEdit }) {
   const [isEditing, setIsEditing] = useState(false);
   const [draft, setDraft] = useState(todo.text);
   const [editError, setEditError] = useState('');
@@ -58,7 +77,7 @@ function TodoItem({ todo, onToggle, onDelete, onEdit }) {
           )}
         </div>
       ) : (
-        <span onDoubleClick={startEdit}>{todo.text}</span>
+        <span onDoubleClick={startEdit}>{renderHighlighted(todo.text, query)}</span>
       )}
       <button onClick={() => onDelete(todo.id)}>Удалить</button>
     </li>
