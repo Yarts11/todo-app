@@ -1,0 +1,153 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+
+#root {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+li span {
+  flex: 1;
+}
+
+button.active {
+  background: #2563eb;
+  color: #fff;
+}
+
+:root {
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+  --border: #d1d5db;
+  --text-muted: #6b7280;
+}
+
+input {
+  box-sizing: border-box;
+}
+
+.todo-form-row {
+  display: flex;
+  gap: 8px;
+}
+
+.todo-input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.todo-input.is-invalid,
+.todo-edit-input.is-invalid {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.todo-form-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 22px;
+  margin-top: 6px;
+  font-size: 0.82rem;
+}
+
+.form-error {
+  margin: 0;
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.char-counter {
+  color: var(--text-muted);
+}
+
+.char-counter.is-near {
+  color: #b45309;
+  font-weight: 600;
+}
+
+.char-counter.is-over {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.todo-edit {
+  flex: 1;
+}
+
+.todo-edit-input {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.todo-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.todo-search-field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+}
+
+.todo-search-input {
+  width: 100%;
+  padding: 8px 78px 8px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.search-status {
+  position: absolute;
+  right: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.empty-state {
+  color: var(--text-muted);
+}
+
+.error-state {
+  color: var(--danger);
+}
+
+@media (max-width: 560px) {
+  .todo-search {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .todo-form-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
